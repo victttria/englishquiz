@@ -1,0 +1,306 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #1a1a2e;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app {
+  background: #16213e;
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+h1 { text-align: center; margin-bottom: 20px; font-size: 24px; }
+
+.hidden { display: none !important; }
+
+/* Вкладки */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #a0a0c0;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tab.active {
+  background: #667eea;
+  color: #fff;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Старт */
+#startScreen { text-align: center; }
+#startScreen p { color: #a0a0c0; margin-bottom: 20px; }
+
+/* Топ-бар */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: #a0a0c0;
+  font-size: 14px;
+}
+
+/* Таймер */
+.timer-bar {
+  height: 8px;
+  background: #0f172a;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+#timerFill {
+  height: 100%;
+  background: linear-gradient(90deg, #48bb78, #ecc94b, #f56565);
+  width: 100%;
+  transition: width 0.1s linear;
+}
+
+/* Вопрос */
+.question {
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30px;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: #0f172a;
+  border-radius: 12px;
+}
+
+/* Ответы */
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.answer {
+  padding: 16px;
+  border: 2px solid #2a3a5e;
+  border-radius: 10px;
+  background: #1e2a4a;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.answer:hover:not(.disabled) {
+  border-color: #667eea;
+  background: #253a6a;
+}
+
+.answer.correct {
+  background: #48bb78;
+  border-color: #48bb78;
+}
+
+.answer.wrong {
+  background: #f56565;
+  border-color: #f56565;
+}
+
+.answer.disabled { cursor: default; }
+
+/* Пауза */
+.pause-btn {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #2a3a5e;
+  border-radius: 10px;
+  background: transparent;
+  color: #a0a0c0;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pause-btn:hover { border-color: #667eea; color: #fff; }
+
+/* Результат */
+#resultScreen { text-align: center; }
+
+.result-score {
+  font-size: 64px;
+  font-weight: bold;
+  color: #667eea;
+  margin: 20px 0;
+}
+
+.result-details {
+  color: #a0a0c0;
+  margin-bottom: 25px;
+}
+
+/* Кнопки */
+button.primary {
+  padding: 14px 40px;
+  border: none;
+  border-radius: 10px;
+  background: #667eea;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+button.primary:hover { transform: scale(1.05); }
+
+/* Словарь */
+.search-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #2a3a5e;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+.search-input:focus { border-color: #667eea; }
+
+.dictionary-list {
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dict-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: #0f172a;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.dict-item .en { color: #667eea; font-weight: 600; }
+.dict-item .ru { color: #a0a0c0; }
+
+/* Статистика */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #0f172a;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 32px;font-weight: bold;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #a0a0c0;
+}
+
+.reset-btn {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #f56565;
+  border-radius: 10px;
+  background: transparent;
+  color: #f56565;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.reset-btn:hover { background: #f56565; color: #fff; }
+
+@media (max-width: 400px) {
+  .answers { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+}/* Разбор ответов */
+.review-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.review-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #0f172a;
+  border-left: 3px solid #667eea;
+}
+
+.review-item.review-correct { border-left-color: #48bb78; }
+.review-item.review-wrong { border-left-color: #f56565; }
+
+.review-question { font-weight: 600; margin-bottom: 4px; }
+.review-answer { color: #a0a0c0; }
+.review-correct { color: #48bb78; }.quiz-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.quiz-controls .pause-btn {
+  flex: 1;
+  margin-top: 0;
+}
+
+.exit-btn {
+  border-color: #f56565;
+  color: #f56565;
+}
+
+.exit-btn:hover {
+  background: #f56565;
+  color: #fff;
+  border-color: #f56565;
+}

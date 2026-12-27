@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <h1>🇬🇧 English Quiz</h1>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <h1>🇬🇧 English Quiz</h1>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="quiz">🎮 Викторина</button>
+      <button class="tab" data-tab="dictionary">📚 Словарь</button>
+      <button class="tab" data-tab="stats">📊 Статистика</button>
+    </div>
+
+    <!-- ВИКТОРИНА -->
+    <div id="tab-quiz" class="tab-content active">
+      <div id="startScreen">
+        <p>10 вопросов · 10 секунд на каждый</p>
+        <button id="startBtn" class="primary">Начать</button>
+      </div>
+
+      <div id="quizScreen" class="hidden">
+        <div class="top-bar">
+          <span id="progress">Вопрос 1 / 10</span>
+          <span id="score">Баллы: 0</span>
+        </div>
+        <div class="timer-bar">
+          <div id="timerFill"></div>
+        </div>
+        <div class="question" id="question">—</div>
+        <div class="answers" id="answers"></div>
+        <div class="quiz-controls">
+          <button id="pauseBtn" class="pause-btn">⏸ Пауза</button>
+          <button id="exitBtn" class="pause-btn exit-btn">✖ Выйти</button>
+        </div>
+      </div>
+
+      <div id="resultScreen" class="hidden">
+        <h2>Результат</h2>
+        <div class="result-score" id="finalScore">0</div>
+        <div class="result-details" id="resultDetails"></div>
+        <div class="review-list" id="reviewList"></div>
+        <button id="restartBtn" class="primary">Ещё раз</button>
+      </div>
+    </div>
+
+    <!-- СЛОВАРЬ -->
+    <div id="tab-dictionary" class="tab-content">
+      <div id="dictionaryList" class="dictionary-list"></div>
+    </div>
+
+    <!-- СТАТИСТИКА -->
+    <div id="tab-stats" class="tab-content">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statGames">0</div>
+          <div class="stat-label">Игр сыграно</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statBest">0</div>
+          <div class="stat-label">Лучший счёт</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statAccuracy">0%</div>
+          <div class="stat-label">Точность</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalCorrect">0</div>
+          <div class="stat-label">Правильных всего</div>
+        </div>
+      </div>
+      <button id="resetStatsBtn" class="reset-btn">Сбросить статистику</button>
+    </div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
